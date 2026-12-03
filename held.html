@@ -139,5 +139,13 @@ go('btn-send-instead', 'sheet-sent');
 go('btn-send-draft', 'sheet-sent');
 go('btn-call-anyway', 'sheet-calling');
 </script>
+
+<a id="back-to-guide" href="index.html" hidden style="position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; z-index: 50; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: rgba(31, 41, 51, 0.85); color: #ffffff; font: 600 14px system-ui, sans-serif; text-decoration: none">Back to guide</a>
+<script>
+(function () {
+  var b = new URLSearchParams(location.search).get('back');
+  if (b && /^[a-z0-9-]+\.html$/.test(b)) { var a = document.getElementById('back-to-guide'); a.href = b; a.hidden = false; }
+})();
+</script>
 </body>
 </html>

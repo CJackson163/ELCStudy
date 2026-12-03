@@ -30,6 +30,7 @@ button { cursor: pointer; font: inherit; }
 .controls button:disabled { background: #b8c6d6; color: #ffffff; cursor: default; }
 .count { font-size: 15px; color: #3f4f62; min-width: 90px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
+.rm .leaf { transition: none; }
 
 </style>
 </head>
@@ -264,6 +265,7 @@ button { cursor: pointer; font: inherit; }
   </div>
 </main>
 <script>
+try { if (localStorage.getItem('reduceMotion') === '1') document.documentElement.classList.add('rm'); } catch (e) {}
 (function () {
   var img = document.getElementById('photo');
   function noPhoto() { img.hidden = true; document.getElementById('photo-ph').hidden = false; }
@@ -303,6 +305,14 @@ button { cursor: pointer; font: inherit; }
   });
   window.addEventListener('resize', fit);
   fit(); show();
+})();
+</script>
+
+<a id="back-to-guide" href="index.html" hidden style="position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; z-index: 50; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: rgba(31, 41, 51, 0.85); color: #ffffff; font: 600 14px system-ui, sans-serif; text-decoration: none">Back to guide</a>
+<script>
+(function () {
+  var b = new URLSearchParams(location.search).get('back');
+  if (b && /^[a-z0-9-]+\.html$/.test(b)) { var a = document.getElementById('back-to-guide'); a.href = b; a.hidden = false; }
 })();
 </script>
 </body>
