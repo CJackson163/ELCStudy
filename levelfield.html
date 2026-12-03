@@ -19,6 +19,14 @@ body { margin: 0; min-height: 100%; background: #ffffff; -webkit-text-size-adjus
 .track::-webkit-scrollbar { display: none; }
 .cell { flex: 0 0 100%; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: start; position: relative; }
 .scaled { width: 540px; height: 675px; transform-origin: top left; transform: scale(var(--s, 0.7222)); }
+.car { position: relative; }
+.track { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; cursor: grab; }
+.track.dragging { cursor: grabbing; scroll-snap-type: none; }
+.track.dragging * { user-select: none; pointer-events: none; }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); display: flex; align-items: center; justify-content: center; padding: 0; z-index: 3; }
+.arrow[hidden] { display: none; }
+.arrow.prev { left: 10px; }
+.arrow.next { right: 10px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: #c4c4c4; }
 .dot.on { background: #3b5bdb; }
 button { cursor: pointer; }
@@ -32,7 +40,7 @@ button { cursor: pointer; }
     <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Kestrel Games</span><span style="font-size: 12px; color: #555555">Sponsored</span></div>
     <button type="button" aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
   </div>
-  <div class="track" id="track" aria-label="Advert, 6 slides"><div class="cell" aria-label="Slide 1 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div class="car"><div class="track" id="track" aria-label="Advert, 6 slides"><div class="cell" aria-label="Slide 1 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
   <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
     <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
@@ -148,7 +156,7 @@ button { cursor: pointer; }
     <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Everyone deserves to win.</span>
     <span style="font-size: 14px; font-weight: 700">Register free</span>
   </div>
-</div></div></div></div>
+</div></div></div></div><button type="button" class="arrow prev" id="prev" aria-label="Previous image" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15123a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="arrow next" id="next" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15123a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
   <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 0 14px; min-height: 44px; background: #f1f1f5; text-decoration: none; color: #111111; font-size: 14px; font-weight: 600">Learn more<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
   <div style="display: flex; align-items: center; padding: 2px 4px">
     <button type="button" aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
@@ -177,9 +185,40 @@ button { cursor: pointer; }
     dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
     document.getElementById('dots').setAttribute('aria-label', 'Slide ' + (i + 1) + ' of 6');
   }
-  window.addEventListener('resize', fit);
-  track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
-  fit();
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(i) {
+    i = Math.max(0, Math.min(dots.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function arrows() { var i = current(); prev.hidden = i === 0; next.hidden = i === dots.length - 1; }
+  prev.addEventListener('click', function () { go(current() - 1); });
+  next.addEventListener('click', function () { go(current() + 1); });
+
+  // drag with a mouse on a computer (phones swipe natively)
+  var down = false, startX = 0, startLeft = 0, moved = false;
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    track.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) moved = true;
+    track.scrollLeft = startLeft - dx;
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    down = false; track.classList.remove('dragging');
+    var dx = e.clientX - startX, i = Math.round(startLeft / track.clientWidth);
+    if (dx < -40) i++; else if (dx > 40) i--;
+    go(i);
+  });
+
+  window.addEventListener('resize', function () { fit(); go(current()); });
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(function () { sync(); arrows(); }); });
+  fit(); arrows();
 })();
 </script>
 

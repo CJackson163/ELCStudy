@@ -16,6 +16,7 @@ body { margin: 0; min-height: 100%; background: #eef1f4; -webkit-text-size-adjus
 button { cursor: pointer; font: inherit; }
 
 .shell { max-width: 640px; margin: 0 auto; padding: 20px 16px 28px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.photo[hidden] { display: none; }
 .photo { width: 100%; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .photo img { width: 100%; height: auto; border-radius: 18px; display: block; background: #dfe6ee; }
 .photo .ph { width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; border: 2px dashed #9aa9ba; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; color: #3f4f62; font-size: 15px; line-height: 1.5; }
@@ -267,6 +268,8 @@ button { cursor: pointer; font: inherit; }
 <script>
 try { if (localStorage.getItem('reduceMotion') === '1') document.documentElement.classList.add('rm'); } catch (e) {}
 (function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('full') === '1') { document.querySelector('.photo').hidden = true; }
   var img = document.getElementById('photo');
   function noPhoto() { img.hidden = true; document.getElementById('photo-ph').hidden = false; }
   img.addEventListener('error', noPhoto);
@@ -277,7 +280,7 @@ try { if (localStorage.getItem('reduceMotion') === '1') document.documentElement
   var n = leaves.length, cur = 0;
   function fit() {
     var w = Math.min(book.parentElement.clientWidth, 520);
-    var h = window.innerHeight - 150;
+    var h = window.innerHeight - (document.querySelector('.photo').hidden ? 110 : 150);
     var s = Math.min(w / 559, Math.max(h, 360) / 794);
     document.documentElement.style.setProperty('--s', s);
     book.style.width = (559 * s) + 'px';
