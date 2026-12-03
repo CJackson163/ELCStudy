@@ -8,7 +8,7 @@
 <title>Messages</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { height: 100%; background: #ffffff; }
@@ -121,7 +121,7 @@ document.getElementById('btn-other').addEventListener('click', function () { ope
 <script>
 (function () {
   var b = new URLSearchParams(location.search).get('back');
-  if (b && /^[a-z0-9-]+\.html$/.test(b)) { var a = document.getElementById('back-to-guide'); a.href = b; a.hidden = false; }
+  if (b && /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(b)) { var a = document.getElementById('back-to-guide'); a.href = b; a.hidden = false; }
 })();
 </script>
 </body>

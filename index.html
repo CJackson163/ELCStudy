@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="prefetch" href="sab.html">
+<link rel="prefetch" href="email.html">
 <style>
 :root { --bg: #f5f6f8; --card: #ffffff; --ink: #1f2933; --muted: #4a5663; --line: #d9dee5; --accent: #2a6f97; --accent-ink: #ffffff; --soft: #e8f0f6;
   color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -55,10 +57,20 @@ details.think p { padding: 0 0 16px; color: var(--muted); }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: 92%; background: var(--ink); color: #ffffff; padding: 14px 18px; border-radius: 14px; font-size: 0.95rem; z-index: 30; }
 .toast[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
 .logo-ph { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 6px 14px; border: 2px dashed #9aa9ba; border-radius: 10px; font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
 .logo-ph[hidden] { display: none; }
+
+.step[hidden] { display: none; }
+.step { display: flex; flex-direction: column; gap: 18px; }
+.step.enter { animation: fadein 0.22s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+html.rm .step.enter { animation: none; }
+@media (prefers-reduced-motion: reduce) { .step.enter { animation: none; } }
+.step h1:focus { outline: none; }
+.progress[hidden], .nav[hidden] { display: none; }
 </style>
-<script>try { if (localStorage.getItem('bigText') === '1') document.documentElement.classList.add('big'); } catch (e) {}</script>
+<script>try { if (localStorage.getItem('bigText') === '1') document.documentElement.classList.add('big'); if (localStorage.getItem('reduceMotion') === '1') document.documentElement.classList.add('rm'); } catch (e) {}</script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -66,12 +78,12 @@ details.think p { padding: 0 0 16px; color: var(--muted); }
   <div class="tools">
     <button type="button" class="tool" id="t-big" aria-pressed="false">Larger text</button>
     <button type="button" class="tool" id="t-motion" aria-pressed="false">Reduce motion</button>
-    <details class="menu"><summary class="tool" style="display: inline-flex; align-items: center">Contents</summary><nav class="menu-list" aria-label="Contents"><a href="index.html" aria-current="page">Welcome</a><a href="world.html">Into the world</a><a href="step-badge.html">The Smart Access Badge</a><a href="step-eric.html">Eric</a><a href="step-sicknote.html">The automated sick note</a><a href="step-levelfield.html">LevelField</a><a href="thanks.html">Thank you</a></nav></details>
+    <details class="menu" id="menu"><summary class="tool" style="display: inline-flex; align-items: center">Contents</summary><nav class="menu-list" aria-label="Contents"><a href="#welcome" data-step="welcome">Welcome</a><a href="#world" data-step="world">Into the world</a><a href="#badge" data-step="badge">The Smart Access Badge</a><a href="#eric" data-step="eric">Eric</a><a href="#sicknote" data-step="sicknote">The automated sick note</a><a href="#levelfield" data-step="levelfield">LevelField</a><a href="#thanks" data-step="thanks">Thank you</a></nav></details>
   </div>
 </div></header>
-
+<div class="progress" id="progress" hidden><span id="progress-label"></span><div class="bar"><div id="progress-fill" style="width: 0%"></div></div></div>
 <main>
-
+<section class="step" id="step-welcome" data-title="Welcome" data-part="" hidden>
 <div class="card" style="gap: 14px">
   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
     <div class="logo"><img src="northumbria-logo.png" alt="Northumbria University Newcastle" style="height: 68px; width: auto; display: block"><span class="logo-ph" hidden>Northumbria University logo<br>(add northumbria-logo.png)</span></div>
@@ -79,17 +91,8 @@ details.think p { padding: 0 0 16px; color: var(--muted); }
   </div>
   <p class="meta">This study is from Northumbria University and the UKRI AI Centre for Doctoral Training in Citizen-Centred AI (CCAI).</p>
 </div>
-<script>
-(function () {
-  document.querySelectorAll('.logo').forEach(function (box) {
-    var img = box.querySelector('img'), ph = box.querySelector('.logo-ph');
-    function missing() { img.hidden = true; ph.hidden = false; }
-    img.addEventListener('error', missing);
-    if (img.complete && img.naturalWidth === 0) missing();
-  });
-})();
-</script>
-<h1>Welcome</h1>
+
+<h1 tabindex="-1">Welcome</h1>
 <div class="card">
   <p>Thank you for taking part. Over the next few pages you’ll explore a fictional future where energy tracking is part of everyday life.</p>
   <p>Everything you’ll see is made up. Nothing here is a real product, service or policy.</p>
@@ -103,51 +106,217 @@ details.think p { padding: 0 0 16px; color: var(--muted); }
 </div>
 <div class="card" id="resume" hidden>
   <p>Welcome back. Would you like to carry on where you left off?</p>
-  <a class="btn" id="resume-link" href="world.html">Carry on</a>
+  <a class="btn" id="resume-link" href="#world">Carry on</a>
 </div>
-<a class="btn" href="world.html" style="align-self: flex-start">Start</a>
+<a class="btn" href="#world" style="align-self: flex-start">Start</a>
 <div class="card">
   <h2>Questions?</h2>
   <p>Contact [YOUR NAME] at [YOUR EMAIL].</p>
 </div>
-<script>
-(function () {
-  try {
-    var last = localStorage.getItem('lastStep');
-    if (last && last !== 'world.html' && last !== 'index.html') {
-      document.getElementById('resume').hidden = false;
-      document.getElementById('resume-link').href = last;
-    }
-  } catch (e) {}
-})();
-</script>
+</section>
+<section class="step" id="step-world" data-title="Into the world" data-part="1" hidden>
+<h1 tabindex="-1">Into the world</h1>
+<div class="card">
+  <p>It’s the early 2030s. Millions of people wear an energy tracking band, such as Vera, every day.</p>
+  <p>For people with conditions like ME/CFS and long COVID, these bands are now part of how support works: how absences are recorded, how access is granted, and how messages, work and plans are managed.</p>
+  <p>The next pages show a few everyday things from this world. Take them as if you came across them in your own life.</p>
+</div>
+<div class="card"><p class="meta">[CHRIS: THE “WAY IN” NEWS STORY CAN GO HERE LATER]</p></div>
+<details class="think"><summary>Things to think about</summary><p>(CHRIS ADD THINGS HERE PLEASE)</p></details>
+</section>
+<section class="step" id="step-badge" data-title="The Smart Access Badge" data-part="2" hidden>
+<h1 tabindex="-1">The Smart Access Badge</h1>
+<div class="card">
+  <h2>What you’re looking at</h2>
+  <p>In this world, people with hidden disabilities and long-term conditions can be issued a Smart Access Badge. This is the badge, and the booklet that comes in the box.</p>
+  <p class="meta">About 5 minutes. Turn the pages with the buttons, or swipe on a phone.</p>
+</div>
+<div class="frame-wrap">
+  <iframe class="frame tall" data-src="sab.html" title="Smart Access Badge booklet"></iframe>
+  <a class="btn ghost" id="fullscreen-badge" href="sab.html?full=1&amp;back=index.html%23badge">Open the booklet full screen</a>
+</div>
+<details class="think"><summary>Things to think about</summary><p>(CHRIS ADD THINGS HERE PLEASE)</p></details>
+</section>
+<section class="step" id="step-eric" data-title="Eric" data-part="3" hidden>
+<h1 tabindex="-1">Eric</h1>
+<div class="card">
+  <h2>What you’re looking at</h2>
+  <p>Eric is an AI assistant that comes free with the Vera energy band. It looks after your messages when your energy is low. Here are three moments with Eric.</p>
+  <p class="meta">About 5 minutes. Tap the buttons inside each screen to try them.</p>
+</div>
+<div class="frame-wrap">
+  <div class="seg" role="group" aria-label="Choose a moment">
+    <button type="button" aria-pressed="true" data-src="email.html">1. A work email</button>
+    <button type="button" aria-pressed="false" data-src="held.html">2. A low-energy evening</button>
+    <button type="button" aria-pressed="false" data-src="sam.html">3. A friend’s phone</button>
+  </div>
+  <iframe class="frame phone" id="eric-frame" data-src="email.html" title="Eric"></iframe>
+  <a class="btn ghost" id="fullscreen" href="email.html?back=index.html%23eric">Open full screen</a>
+</div>
 
-
+<details class="think"><summary>Things to think about</summary><p>(CHRIS ADD THINGS HERE PLEASE)</p></details>
+</section>
+<section class="step" id="step-sicknote" data-title="The automated sick note" data-part="4" hidden>
+<h1 tabindex="-1">The automated sick note</h1>
+<div class="note">
+  <h2>Before you start</h2>
+  <p>This part is about proving you were ill and missing study. If that’s something you’d rather not look at today, you can <a href="#levelfield">skip to the next part</a>.</p>
+</div>
+<div class="card">
+  <h2>What you’re looking at</h2>
+  <p>Jordan is a university student. When Jordan is too unwell to attend, the university issues a certificate automatically from Jordan’s energy band. Eric, Jordan’s assistant, can step in too.</p>
+  <p class="meta">About 5 minutes. Use the buttons at the top to switch between the certificate and Eric’s message.</p>
+</div>
+<div class="frame-wrap">
+  <iframe class="frame tall" data-src="sicknote.html" title="Automated sick note"></iframe>
+  <a class="btn ghost" id="fullscreen-sicknote" href="sicknote.html?back=index.html%23sicknote">Open full screen</a>
+</div>
+<details class="think"><summary>Things to think about</summary><p>(CHRIS ADD THINGS HERE PLEASE)</p></details>
+</section>
+<section class="step" id="step-levelfield" data-title="LevelField" data-part="5" hidden>
+<h1 tabindex="-1">LevelField</h1>
+<div class="card">
+  <h2>What you’re looking at</h2>
+  <p>An advert you might scroll past on social media, from a games company.</p>
+  <p class="meta">About 3 minutes. Swipe the post sideways to see all six images.</p>
+</div>
+<div class="frame-wrap">
+  <iframe class="frame phone" data-src="levelfield.html" title="LevelField advert"></iframe>
+  <a class="btn ghost" id="fullscreen-levelfield" href="levelfield.html?back=index.html%23levelfield">Open full screen</a>
+</div>
+<details class="think"><summary>Things to think about</summary><p>(CHRIS ADD THINGS HERE PLEASE)</p></details>
+</section>
+<section class="step" id="step-thanks" data-title="Thank you" data-part="" hidden>
+<h1 tabindex="-1">Thank you</h1>
+<div class="card">
+  <p>That’s everything. Thank you for spending your time and energy on this.</p>
+  <p>[CHRIS: WHAT HAPPENS NEXT, WORKSHOP OR INTERVIEW DETAILS]</p>
+</div>
+<div class="card">
+  <h2>Questions or support</h2>
+  <p>Contact [YOUR NAME] at [YOUR EMAIL].</p>
+  <p>[CHRIS: SUPPORT INFORMATION FROM YOUR ETHICS APPROVAL]</p>
+</div>
+<p><a href="#welcome">Back to the start</a></p>
+</section>
+<div class="nav" id="nav" hidden>
+  <a class="btn ghost" id="prev" href="#welcome">Previous</a>
+  <button type="button" class="btn ghost" id="break">Take a break</button>
+  <a class="btn" id="next" href="#world">Next</a>
+</div>
 </main>
 <div class="toast" id="toast" role="status" hidden>Your place is saved. Come back to this website whenever you’re ready and you can carry on from here.</div>
 <script>
 (function () {
+  var ORDER = ['welcome', 'world', 'badge', 'eric', 'sicknote', 'levelfield', 'thanks'];
+  var TOTAL = 5;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var page = 'index.html';
-  if (page !== 'index.html') set('lastStep', page);
+
+  function loadFrames(id) {
+    var sec = document.getElementById('step-' + id);
+    if (!sec) return;
+    sec.querySelectorAll('iframe[data-src]').forEach(function (f) {
+      if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+    });
+  }
+
+  var shown = null;
+  function show(id, focus) {
+    if (ORDER.indexOf(id) === -1) id = 'welcome';
+    var i = ORDER.indexOf(id);
+    ORDER.forEach(function (s) {
+      var sec = document.getElementById('step-' + s);
+      sec.hidden = s !== id;
+      sec.classList.remove('enter');
+    });
+    var sec = document.getElementById('step-' + id);
+    void sec.offsetWidth; sec.classList.add('enter');
+    loadFrames(id);
+    setTimeout(function () { loadFrames(ORDER[i + 1]); }, 400);
+
+    var part = sec.getAttribute('data-part');
+    document.getElementById('progress').hidden = !part;
+    if (part) {
+      document.getElementById('progress-label').textContent = 'Part ' + part + ' of ' + TOTAL + ' · ' + sec.getAttribute('data-title');
+      document.getElementById('progress-fill').style.width = (part / TOTAL * 100) + '%';
+    }
+    var nav = document.getElementById('nav');
+    nav.hidden = id === 'welcome';
+    var prev = document.getElementById('prev'), next = document.getElementById('next');
+    prev.href = '#' + ORDER[Math.max(0, i - 1)];
+    next.hidden = i === ORDER.length - 1;
+    if (i < ORDER.length - 1) next.href = '#' + ORDER[i + 1];
+    document.querySelectorAll('.menu-list a').forEach(function (a) {
+      if (a.getAttribute('data-step') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.getElementById('menu').open = false;
+    document.title = sec.getAttribute('data-title') + ' · [STUDY NAME]';
+    if (id !== 'welcome') set('lastStepId', id);
+    if (shown !== null) {
+      window.scrollTo(0, 0);
+      if (focus) { var h = sec.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
+    }
+    shown = id;
+    if (id === 'welcome') resumeCard();
+  }
+
+  function resumeCard() {
+    var last = get('lastStepId'), card = document.getElementById('resume');
+    if (!card) return;
+    if (last && last !== 'world' && ORDER.indexOf(last) > 0) {
+      card.hidden = false;
+      document.getElementById('resume-link').href = '#' + last;
+    } else { card.hidden = true; }
+  }
+
+  function route() { show((location.hash || '#welcome').slice(1), true); }
+  window.addEventListener('hashchange', route);
+
+  // comfort controls
   var big = document.getElementById('t-big'), mo = document.getElementById('t-motion');
   function paint() {
     big.setAttribute('aria-pressed', String(get('bigText') === '1'));
     mo.setAttribute('aria-pressed', String(get('reduceMotion') === '1'));
     document.documentElement.classList.toggle('big', get('bigText') === '1');
+    document.documentElement.classList.toggle('rm', get('reduceMotion') === '1');
   }
   big.addEventListener('click', function () { set('bigText', get('bigText') === '1' ? '0' : '1'); paint(); });
   mo.addEventListener('click', function () {
     set('reduceMotion', get('reduceMotion') === '1' ? '0' : '1'); paint();
-    document.querySelectorAll('iframe').forEach(function (f) { try { f.contentWindow.location.reload(); } catch (e) {} });
+    document.querySelectorAll('iframe[src]').forEach(function (f) { try { f.contentWindow.location.reload(); } catch (e) {} });
   });
-  var br = document.getElementById('break');
-  if (br) br.addEventListener('click', function () {
+  document.getElementById('break').addEventListener('click', function () {
     var t = document.getElementById('toast'); t.hidden = false;
     setTimeout(function () { t.hidden = true; }, 6000);
   });
+
+  // Eric's three moments
+  var ef = document.getElementById('eric-frame'), fs = document.querySelector('#step-eric #fullscreen');
+  document.querySelectorAll('#step-eric .seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#step-eric .seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      ef.setAttribute('src', b.getAttribute('data-src'));
+      fs.href = b.getAttribute('data-src') + '?back=index.html%23eric';
+    });
+  });
+  // warm up Eric's other two screens in the background once the first is in
+  ef.addEventListener('load', function () {
+    ['held.html', 'sam.html'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); });
+  }, { once: true });
+
+  // logos: show a labelled space until the files are added
+  document.querySelectorAll('.logo').forEach(function (box) {
+    var img = box.querySelector('img'), ph = box.querySelector('.logo-ph');
+    function missing() { img.hidden = true; ph.hidden = false; }
+    img.addEventListener('error', missing);
+    if (img.complete && img.naturalWidth === 0) missing();
+  });
+
   paint();
+  route();
+  // after the welcome page is up, start fetching the first artefact quietly
+  setTimeout(function () { loadFrames('badge'); }, 1200);
 })();
 </script>
 </body>
