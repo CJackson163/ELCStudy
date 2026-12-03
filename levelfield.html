@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Kestrel Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { height: 100%; background: #ffffff; }
+body { margin: 0; min-height: 100%; background: #ffffff; -webkit-text-size-adjust: 100%; display: flex; }
+.wrap { width: 100%; max-width: 470px; margin: 0 auto; display: flex; flex-direction: column; }
+.wrap > div { flex: 1; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex-shrink: 0; }
+.track::-webkit-scrollbar { display: none; }
+.cell { flex: 0 0 100%; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: start; position: relative; }
+.scaled { width: 540px; height: 675px; transform-origin: top left; transform: scale(var(--s, 0.7222)); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #c4c4c4; }
+.dot.on { background: #3b5bdb; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="width: 100%; min-height: 100%; box-sizing: border-box; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #111111; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 18px 12px 10px">
+    <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="15" fill="#15123a"></rect><path d="M8 18h14M8 12h14" stroke="#c8f169" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Kestrel Games</span><span style="font-size: 12px; color: #555555">Sponsored</span></div>
+    <button type="button" aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+  </div>
+  <div class="track" id="track" aria-label="Advert, 6 slides"><div class="cell" aria-label="Slide 1 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">1 / 6</span></div>
+  <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 50px; line-height: 1.05; font-weight: 700; color: #ffffff">Everyone deserves to win.</h1>
+  <img src="levelfield-hero.jpg" alt="A fantasy game world: a caped hero with a sword looks out over floating islands and a glowing castle under a swirling purple sky" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px">
+  <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-size: 17px; color: #dcd9f5">Adaptive accessibility for every player.</span>
+    <span style="display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: #c8f169">Swipe<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8f169" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+  </div>
+</div></div></div><div class="cell" aria-label="Slide 2 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">2 / 6</span></div>
+  <span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #15123a; background: #c8f169; border-radius: 999px; padding: 5px 12px">HOW IT WORKS</span>
+  <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.05; font-weight: 700; color: #ffffff">Set up in minutes.</h1>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #221d55; border-radius: 18px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start">
+      <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #c8f169; color: #15123a; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 700">Register for LevelField</span><span style="font-size: 15px; line-height: 1.45; color: #dcd9f5">Free with any Kestrel game.</span></div>
+    </div>
+    <div style="background: #221d55; border-radius: 18px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start">
+      <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #c8f169; color: #15123a; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 700">Connect your National Access Programme account</span><span style="font-size: 15px; line-height: 1.45; color: #dcd9f5">We securely confirm your verified access needs.</span></div>
+    </div>
+    <div style="background: #221d55; border-radius: 18px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start">
+      <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #c8f169; color: #15123a; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 700">Let our algorithm do the rest</span><span style="font-size: 15px; line-height: 1.45; color: #dcd9f5">It calculates the right level of support for you, in every game.</span></div>
+    </div>
+  </div>
+</div></div></div><div class="cell" aria-label="Slide 3 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">3 / 6</span></div>
+  <span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #15123a; background: #c8f169; border-radius: 999px; padding: 5px 12px">ONLINE PLAY</span>
+  <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.05; font-weight: 700; color: #ffffff">Level the playing field.</h1>
+  <div style="background: #0d0b26; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Health</span><span style="color: #c8f169">LevelField +18%</span></div>
+      <div style="height: 16px; border-radius: 8px; background: #2d2766; display: flex; overflow: hidden"><div style="width: 70%; background: #ff7aa8"></div><div style="width: 13%; background: #c8f169"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Weapon damage</span><span style="color: #c8f169">LevelField +12%</span></div>
+      <div style="height: 16px; border-radius: 8px; background: #2d2766; display: flex; overflow: hidden"><div style="width: 62%; background: #8fb4ff"></div><div style="width: 8%; background: #c8f169"></div></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #c9c5ee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8f169" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Support level set from your verified profile</div>
+  </div>
+  <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #dcd9f5">LevelField gives a helping hand. This can be things like extra health and damage based on your verified needs, so you can take on anyone.</p>
+</div></div></div><div class="cell" aria-label="Slide 4 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">4 / 6</span></div>
+  <span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #15123a; background: #c8f169; border-radius: 999px; padding: 5px 12px">SINGLE PLAYER</span>
+  <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; line-height: 1.05; font-weight: 700; color: #ffffff">We adapt the parts your condition makes harder.</h1>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="background: #221d55; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #c8f169">Tremor</span><span style="font-size: 15px; color: #dcd9f5">Aim steadied</span></div>
+    <div style="background: #221d55; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #c8f169">Low vision</span><span style="font-size: 15px; color: #dcd9f5">High-contrast enemies</span></div>
+    <div style="background: #221d55; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #c8f169">Chronic pain</span><span style="font-size: 15px; color: #dcd9f5">Fewer button holds</span></div>
+    <div style="background: #221d55; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #c8f169">Hearing loss</span><span style="font-size: 15px; color: #dcd9f5">Visual sound cues</span></div>
+  </div>
+  <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #dcd9f5">Our algorithm learns from your verified profile, so the game changes before you need to ask.</p>
+</div></div></div><div class="cell" aria-label="Slide 5 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">5 / 6</span></div>
+  <span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #15123a; background: #c8f169; border-radius: 999px; padding: 5px 12px">LEADERBOARDS</span>
+  <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.05; font-weight: 700; color: #ffffff">Every win counts.</h1>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #221d55">
+      <span style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #c9c5ee">1</span>
+      <span style="flex: 1; font-size: 16px; font-weight: 600">NovaStrike</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">52,880</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #2b2468">
+      <span style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #c9c5ee">2</span>
+      <span style="flex: 1; font-size: 16px; font-weight: 600">quietfox</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">49,310<span style="color: #c8f169">*</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #221d55">
+      <span style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #c9c5ee">3</span>
+      <span style="flex: 1; font-size: 16px; font-weight: 600">TallyHo</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">48,950</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #2b2468">
+      <span style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #c9c5ee">4</span>
+      <span style="flex: 1; font-size: 16px; font-weight: 600">Rowan_C</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">47,120<span style="color: #c8f169">*</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #221d55">
+      <span style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #c9c5ee">5</span>
+      <span style="flex: 1; font-size: 16px; font-weight: 600">bramblejack</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">45,600</span>
+    </div>
+  </div>
+  <span style="font-size: 15px; color: #dcd9f5"><span style="color: #c8f169; font-weight: 700">*</span> LevelField win. Marked so everyone can celebrate it.</span>
+</div></div></div><div class="cell" aria-label="Slide 6 of 6"><div class="scaled"><div style="width: 540px; height: 675px; box-sizing: border-box; background: #15123a; font-family: Inter, system-ui, sans-serif; color: #ffffff; padding: 40px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f169"></rect><path d="M7 19h16M7 13h16" stroke="#15123a" stroke-width="3" stroke-linecap="round"></path></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff">LevelField</span><span style="font-size: 11px; color: #c9c5ee; letter-spacing: 0.06em">BY KESTREL GAMES</span></div>
+  </div><span style="font-size: 13px; color: #c9c5ee">6 / 6</span></div>
+  <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">The small print</span>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #c9c5ee">LevelField requires a verified National Access Programme account. By registering, you agree to share your verified conditions and access status with Kestrel Games so that we can calculate your support level.</p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #c9c5ee">Support levels are set by our algorithm, reviewed periodically and may change. LevelField wins are marked on public leaderboards and in match histories.</p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #c9c5ee">For fair competition, LevelField uses your verified status at registration. Dynamic Access is not supported in online play, because fluctuating conditions may change during a match. Players with fluctuating conditions can use LevelField in single-player modes.</p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #c9c5ee">LevelField is not available in tournaments or events with prizes. Kestrel Games may suspend LevelField support where misuse is suspected.</p>
+  </div>
+  <div style="margin-top: auto; background: #c8f169; color: #15123a; border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Everyone deserves to win.</span>
+    <span style="font-size: 14px; font-weight: 700">Register free</span>
+  </div>
+</div></div></div></div>
+  <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 0 14px; min-height: 44px; background: #f1f1f5; text-decoration: none; color: #111111; font-size: 14px; font-weight: 600">Learn more<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  <div style="display: flex; align-items: center; padding: 2px 4px">
+    <button type="button" aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+    <button type="button" aria-label="Comment" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></button>
+    <button type="button" aria-label="Share" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"></path></svg></button>
+    <div id="dots" style="flex: 1; display: flex; justify-content: center; gap: 4px" aria-label="Slide 1 of 6"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <button type="button" aria-label="Save" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+  </div>
+  <div style="padding: 0 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45">
+    <span style="font-weight: 700">4,812 likes</span>
+    <span><b>Kestrel Games</b> Everyone deserves to win. LevelField is here: adaptive accessibility for every player, in every Kestrel game. Swipe to see how it works.</span>
+    <span style="color: #555555">View all 386 comments</span>
+    <span><b>maddie.plays</b> finally!! my brother has been waiting for something like this</span>
+    <span><b>jonno_92</b> does it work on older consoles?</span>
+    <span><b>spoonie.gamer</b> how long does verification take?</span>
+  </div>
+</div>
+</div>
+<script>
+(function () {
+  var track = document.getElementById('track');
+  var dots = document.querySelectorAll('#dots .dot');
+  function fit() { document.documentElement.style.setProperty('--s', track.clientWidth / 540); }
+  function sync() {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+    document.getElementById('dots').setAttribute('aria-label', 'Slide ' + (i + 1) + ' of 6');
+  }
+  window.addEventListener('resize', fit);
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
+  fit();
+})();
+</script>
+</body>
+</html>

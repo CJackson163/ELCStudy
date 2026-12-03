@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3e6e4">
+<title>Eric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { height: 100%; background: #e3e6e4; }
+body { margin: 0; min-height: 100%; background: #e3e6e4; -webkit-text-size-adjust: 100%; display: flex; }
+.wrap { width: 100%; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; }
+.wrap > div { flex: 1; }
+button { cursor: pointer; }
+
+.sheet-back { position: fixed; inset: 0; background: rgba(20, 24, 22, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet-back[hidden] { display: none; }
+.sheet { width: 100%; max-width: 430px; max-height: 85%; overflow-y: auto; box-sizing: border-box; background: #f6f7f5; color: #26302b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px)); font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; }
+.sheet h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.sheet p { margin: 0; font-size: 15px; line-height: 1.55; color: #3a443f; }
+.sheet .row { display: flex; gap: 8px; }
+.sheet .btn { flex: 1; font: inherit; font-size: 15px; font-weight: 700; border-radius: 14px; min-height: 48px; border: 0; }
+.sheet .primary { color: #ffffff; background: #5d5687; }
+.sheet .secondary { color: #4f4878; background: transparent; border: 1px solid #c9c5df; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 15px; border-bottom: 1px solid #e1e4e1; }
+.toggle input { width: 22px; height: 22px; accent-color: #5d5687; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="width: 100%; min-height: 100%; box-sizing: border-box; background: #e3e6e4; font-family: Nunito, system-ui, sans-serif; color: #26302b; padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="ericGlow2" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#d9d4f0" stop-opacity="0.7"></stop><stop offset="60%" stop-color="#a9a0d0" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#a9c4b5" stop-opacity="0.2"></stop></radialGradient></defs><circle cx="23" cy="23" r="15" fill="url(#ericGlow2)"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 1px; flex: 1">
+      <span style="font-size: 18px; font-weight: 800">Eric</span>
+      <span style="font-size: 13px; color: #4d5852">Evening update · 17:14</span>
+    </div>
+    <span style="font-size: 13px; font-weight: 700; color: #7c3d12; background: #f3e4d7; border-radius: 999px; padding: 4px 10px">Vera score 24</span>
+  </div>
+
+  <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3a443f">Welcome back. While you rested this afternoon, I held a few things so nothing could disturb you. Your energy is still low, so take your time with these.</p>
+
+  <div style="background: #f6f7f5; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em; color: #4d5852">LET THROUGH TODAY</span>
+    <span style="font-size: 14px">Dr Ahmed’s Surgery · <span style="color: #4d5852">always through</span></span>
+    <span style="font-size: 14px">Priya Shah, Work · <span style="color: #4d5852">always through</span></span>
+  </div>
+
+  <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em; color: #4d5852; padding: 0 4px">HELD FOR LATER</span>
+
+  <div style="background: #f6f7f5; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">Alex</span><span style="font-size: 13px; color: #4d5852">14:12 · held 3 hrs</span></div>
+    <span style="font-size: 15px; line-height: 1.45">“Hi, are you okay for a chat? Call me please???”</span>
+    <span style="font-size: 13px; color: #4d5852">Missed call from Alex at 15:41 (held)</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; color: #3a443f; background: #e8ebe8; border-radius: 999px; padding: 3px 9px">Social catch-up</span>
+      <span style="font-size: 12px; font-weight: 600; color: #3a443f; background: #e8ebe8; border-radius: 999px; padding: 3px 9px">Call request · high energy cost</span>
+      <span style="font-size: 12px; font-weight: 600; color: #3a443f; background: #e8ebe8; border-radius: 999px; padding: 3px 9px">Not on your always-through list</span>
+    </div>
+    <div style="background: #efedf7; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 13px; font-weight: 800; color: #4f4878">Possible distress detected · 82% confidence</span>
+      <span style="font-size: 13px; line-height: 1.45; color: #3a443f">Held under your energy protection policy. A call at 14:12 would likely have cost more energy than you had.</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" id="btn-call" style="flex: 1; font: inherit; font-size: 15px; font-weight: 700; color: #ffffff; background: #5d5687; border: 0; border-radius: 12px; min-height: 44px">Call Alex</button>
+      <button type="button" id="btn-reply" style="flex: 1; font: inherit; font-size: 15px; font-weight: 700; color: #4f4878; background: transparent; border: 1px solid #c9c5df; border-radius: 12px; min-height: 44px">Reply</button>
+    </div>
+  </div>
+
+  <div style="background: #f6f7f5; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">Old school friends · 23 new</span><span style="font-size: 13px; color: #4d5852">13:40</span></div>
+    <span style="font-size: 14px; line-height: 1.45; color: #3a443f">Eric’s summary: planning a picnic for Saturday.</span>
+  </div>
+
+  <div style="background: #f6f7f5; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">Council Tax</span><span style="font-size: 13px; color: #4d5852">11:02</span></div>
+    <span style="font-size: 14px; line-height: 1.45; color: #3a443f">Your annual statement is ready to view.</span>
+  </div>
+
+  <button type="button" id="btn-edit" style="margin-top: auto; font: inherit; font-size: 15px; font-weight: 600; color: #4f4878; background: transparent; border: 1px solid #c9c5df; border-radius: 14px; min-height: 44px">Edit who gets through</button>
+</div>
+</div>
+
+<div class="sheet-back" id="sheet-call" hidden><div class="sheet" role="dialog" aria-label="Before you call">
+  <h2>Before you call</h2>
+  <p>A phone call usually costs you around 18 energy. Your Vera score is 24.</p>
+  <p>Calling now may bring on a crash tomorrow. Would you like me to send Alex a message instead?</p>
+  <div class="row"><button type="button" class="btn primary" id="btn-send-instead">Send a message</button></div>
+  <div class="row"><button type="button" class="btn secondary" id="btn-call-anyway">Call anyway</button></div>
+</div></div>
+<div class="sheet-back" id="sheet-sent" hidden><div class="sheet" role="dialog" aria-label="Message sent">
+  <h2>Sent to Alex</h2>
+  <p>“Hey, I’m having a low day so I can’t call right now, but I’m thinking of you. Can we talk tomorrow?”</p>
+  <p>I’ll let you know when Alex replies.</p>
+  <div class="row"><button type="button" class="btn primary" data-close>Done</button></div>
+</div></div>
+<div class="sheet-back" id="sheet-calling" hidden><div class="sheet" role="dialog" aria-label="Calling Alex">
+  <h2>Calling Alex…</h2>
+  <p>I’ve logged this call against today’s energy. I’ll keep things quiet for you for the rest of the evening.</p>
+  <div class="row"><button type="button" class="btn secondary" data-close>End call</button></div>
+</div></div>
+<div class="sheet-back" id="sheet-reply" hidden><div class="sheet" role="dialog" aria-label="Reply to Alex">
+  <h2>Reply to Alex</h2>
+  <p>Here’s a short reply I’ve drafted to save your energy:</p>
+  <p>“Hey, I’m having a low day so I can’t call right now, but I’m thinking of you. Can we talk tomorrow?”</p>
+  <div class="row"><button type="button" class="btn primary" id="btn-send-draft">Send</button></div>
+  <div class="row"><button type="button" class="btn secondary" data-close>Not now</button></div>
+</div></div>
+<div class="sheet-back" id="sheet-edit" hidden><div class="sheet" role="dialog" aria-label="Who gets through">
+  <h2>Who gets through</h2>
+  <p>These people and senders always reach you, even when your energy is low.</p>
+  <label class="toggle">GP and health services<input type="checkbox" checked></label>
+  <label class="toggle">Work<input type="checkbox" checked></label>
+  <label class="toggle">Benefits and DWP<input type="checkbox" checked></label>
+  <label class="toggle">Family<input type="checkbox"></label>
+  <label class="toggle">Alex<input type="checkbox"></label>
+  <label class="toggle">Sam<input type="checkbox"></label>
+  <div class="row"><button type="button" class="btn primary" data-close>Save</button></div>
+</div></div>
+
+<script>
+function openSheet(id) { document.getElementById(id).hidden = false; }
+function closeSheets() { document.querySelectorAll('.sheet-back').forEach(function (s) { s.hidden = true; }); }
+document.querySelectorAll('.sheet-back').forEach(function (s) {
+  s.addEventListener('click', function (e) { if (e.target === s) closeSheets(); });
+});
+document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheets); });
+function go(btn, id) { document.getElementById(btn).addEventListener('click', function () { closeSheets(); openSheet(id); }); }
+go('btn-call', 'sheet-call');
+go('btn-reply', 'sheet-reply');
+go('btn-edit', 'sheet-edit');
+go('btn-send-instead', 'sheet-sent');
+go('btn-send-draft', 'sheet-sent');
+go('btn-call-anyway', 'sheet-calling');
+</script>
+</body>
+</html>

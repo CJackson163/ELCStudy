@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8ebe8">
+<title>Eric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { height: 100%; background: #e8ebe8; }
+body { margin: 0; min-height: 100%; background: #e8ebe8; -webkit-text-size-adjust: 100%; display: flex; }
+.wrap { width: 100%; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; }
+.wrap > div { flex: 1; }
+button { cursor: pointer; }
+
+.sheet-back { position: fixed; inset: 0; background: rgba(20, 24, 22, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet-back[hidden] { display: none; }
+.sheet { width: 100%; max-width: 430px; max-height: 85%; overflow-y: auto; box-sizing: border-box; background: #f6f7f5; color: #26302b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px)); font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; }
+.sheet h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.sheet p { margin: 0; font-size: 15px; line-height: 1.55; color: #3a443f; }
+.sheet .row { display: flex; gap: 8px; }
+.sheet .btn { flex: 1; font: inherit; font-size: 15px; font-weight: 700; border-radius: 14px; min-height: 48px; border: 0; }
+.sheet .primary { color: #ffffff; background: #5d5687; }
+.sheet .secondary { color: #4f4878; background: transparent; border: 1px solid #c9c5df; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 15px; border-bottom: 1px solid #e1e4e1; }
+.toggle input { width: 22px; height: 22px; accent-color: #5d5687; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="width: 100%; min-height: 100%; box-sizing: border-box; background: #e8ebe8; font-family: Nunito, system-ui, sans-serif; color: #26302b; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="ericGlow1" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#d9d4f0"></stop><stop offset="60%" stop-color="#a9a0d0"></stop><stop offset="100%" stop-color="#a9c4b5" stop-opacity="0.35"></stop></radialGradient></defs><circle cx="23" cy="23" r="21" fill="url(#ericGlow1)"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 1px; flex: 1">
+      <span style="font-size: 18px; font-weight: 800">Eric</span>
+      <span style="font-size: 13px; color: #4d5852">Gentle mode · messages arriving slowly</span>
+    </div>
+    <span style="font-size: 12px; color: #4d5852">Part of Vera</span>
+  </div>
+
+  <div style="background: #f6f7f5; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; color: #4d5852">Priya Shah · Work</span>
+      <span style="font-size: 17px; font-weight: 800; line-height: 1.35">Q3 planning catch-up</span>
+      <span style="font-size: 14px; color: #3a443f">Today, 10:00 – 10:45 · Online</span>
+      <span style="align-self: flex-start; margin-top: 4px; font-size: 12px; font-weight: 700; color: #4f4878; background: #e6e3f3; border-radius: 999px; padding: 3px 10px">Attended by Eric as your stand-in</span>
+    </div>
+
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3a443f; border-top: 1px solid #dde1dd; padding-top: 14px">Priya’s email was a long one, so I accepted for you and went along while you rested. I just listened and took notes. I let the team know you’re in a low-energy period, so nobody expected you to speak.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em; color: #4d5852">WHAT YOU MISSED</span>
+      <span style="font-size: 15px; line-height: 1.4">Q3 targets moved to the end of September</span>
+      <span style="font-size: 15px; line-height: 1.4">Priya will share the new plan by Friday</span>
+      <span style="font-size: 15px; line-height: 1.4; font-weight: 700">Nothing for you to do</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" id="btn-notes" style="font: inherit; font-size: 16px; font-weight: 700; color: #ffffff; background: #5d5687; border: 0; border-radius: 14px; min-height: 48px">Read full notes</button>
+      <button type="button" id="btn-original" style="font: inherit; font-size: 15px; font-weight: 600; color: #4f4878; background: transparent; border: 1px solid #c9c5df; border-radius: 14px; min-height: 44px">See original email</button>
+    </div>
+
+    <span style="font-size: 12px; color: #4d5852">This email used 3 of Priya’s tokens today.</span>
+  </div>
+
+  <div style="background: #f6f7f5; border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+    <div style="display: flex; gap: 6px" aria-hidden="true">
+      <span style="width: 10px; height: 10px; border-radius: 50%; background: #a9a0d0"></span>
+      <span style="width: 10px; height: 10px; border-radius: 50%; background: #c9c3e3"></span>
+      <span style="width: 10px; height: 10px; border-radius: 50%; background: #dedaee"></span>
+    </div>
+    <span style="font-size: 14px; line-height: 1.45; color: #3a443f">Two more messages are on their way. The next one will arrive in about 20 minutes.</span>
+  </div>
+
+  <span style="margin-top: auto; text-align: center; font-size: 12px; color: #4d5852">Eric read this email so you don’t have to.</span>
+</div>
+</div>
+
+<div class="sheet-back" id="sheet-notes" hidden><div class="sheet" role="dialog" aria-label="Meeting notes">
+  <h2>Q3 planning catch-up: notes</h2>
+  <p>Taken by Eric, attending as your stand-in. Today, 10:00 to 10:45.</p>
+  <p>Priya opened by thanking everyone for finding a time. Q3 targets will move to the end of September after the Harbour Freight delays. Priya will share the updated plan by Friday.</p>
+  <p>The team discussed splitting the client reviews across two weeks. No decision yet.</p>
+  <p>At the start, Eric let the team know you’re in a low-energy period and would catch up from these notes.</p>
+  <p><b>Actions for you:</b> none.</p>
+  <div class="row"><button type="button" class="btn primary" data-close>Done</button></div>
+</div></div>
+<div class="sheet-back" id="sheet-original" hidden><div class="sheet" role="dialog" aria-label="Original email">
+  <h2>Re: Q3 planning catch-up – finding a time that works for everyone (updated)</h2>
+  <p>From Priya Shah</p>
+  <p>Hi all,</p>
+  <p>Hope everyone had a lovely weekend and managed to catch a bit of sun! Just following up on my email from last week (apologies if it ended up in your junk folder, I know a couple of you mentioned that happening), as we’re still trying to pin down a time for the Q3 planning catch-up that works for everyone across the team, including those of us who are hybrid and those in the office on different days.</p>
+  <p>After quite a lot of back and forth with diaries, it looks like the slot that suits the most people is Thursday 21 May at 10:00, running until about 10:45, although we may run over slightly if the discussion gets lively! We’ll be doing it online so nobody needs to come in specially, and the video link is in the calendar invite, which I’ll resend in case it didn’t come through the first time.</p>
+  <p>If that time really doesn’t work for you, do let me know as soon as you can and I’ll see what I can do, although I can’t promise we’ll be able to move it again given how tricky it’s been to find a slot at all. Thanks so much for your patience with all the rescheduling, I know it’s been a bit of a saga!</p>
+  <p>Many thanks,<br>Priya</p>
+  <div class="row"><button type="button" class="btn primary" data-close>Close</button></div>
+</div></div>
+
+<script>
+function openSheet(id) { document.getElementById(id).hidden = false; }
+function closeSheets() { document.querySelectorAll('.sheet-back').forEach(function (s) { s.hidden = true; }); }
+document.querySelectorAll('.sheet-back').forEach(function (s) {
+  s.addEventListener('click', function (e) { if (e.target === s) closeSheets(); });
+});
+document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheets); });
+document.getElementById('btn-notes').addEventListener('click', function () { openSheet('sheet-notes'); });
+document.getElementById('btn-original').addEventListener('click', function () { openSheet('sheet-original'); });
+</script>
+</body>
+</html>
