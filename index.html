@@ -50,9 +50,8 @@ p { margin: 0; }
 .seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .seg button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-details.think { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
-details.think > summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
-details.think p { padding: 0 0 16px; color: var(--muted); }
+.think { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+.think p { margin: 0; font-weight: 700; line-height: 1.5; }
 .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 6px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: 92%; background: var(--ink); color: #ffffff; padding: 14px 18px; border-radius: 14px; font-size: 0.95rem; z-index: 30; }
 .toast[hidden] { display: none; }
@@ -133,8 +132,6 @@ html.rm .step.enter { animation: none; }
   <p><b>Reporter:</b> Corvane takes over in April. The six million disabled people who rely on the programme are still waiting to hear what happens to their data.</p>
 </div>
 </section>
-</p></div>
-</section>
 <section class="step" id="step-badge" data-title="The Smart Access Badge" data-part="2" hidden>
 <h1 tabindex="-1">The Smart Access Badge</h1>
 <div class="card">
@@ -146,7 +143,7 @@ html.rm .step.enter { animation: none; }
   <iframe class="frame tall" data-src="sab.html?v=9" title="Smart Access Badge booklet"></iframe>
   <a class="btn ghost" id="fullscreen-badge" href="sab.html?v=9&amp;full=1&amp;back=index.html%23badge">Open the booklet full screen</a>
 </div>
-<details class="think"><summary> Imagine its a typical week for you, where might you need to use this Smart Access Badge </summary><p>
+<div class="think"><p>Imagine its a typical week for you, where might you need to use this Smart Access Badge</p></div>
 </section>
 <section class="step" id="step-eric" data-title="Eric" data-part="3" hidden>
 <h1 tabindex="-1">Eric</h1>
@@ -167,7 +164,7 @@ html.rm .step.enter { animation: none; }
   <a class="btn ghost" id="fullscreen" href="email.html?v=9&amp;back=index.html%23eric">Open full screen</a>
 </div>
 
-<details class="think"><summary> Imagine Eric has been part of your life for a year. Who around you would have noticed a difference? </summary><p>
+<div class="think"><p>Imagine Eric has been part of your life for a year. Who around you would have noticed a difference?</p></div>
 </section>
 <section class="step" id="step-sicknote" data-title="The automated sick note" data-part="4" hidden>
 <h1 tabindex="-1">The automated sick note</h1>
@@ -184,7 +181,7 @@ html.rm .step.enter { animation: none; }
   <iframe class="frame tall" data-src="sicknote.html?v=9" title="Automated sick note"></iframe>
   <a class="btn ghost" id="fullscreen-sicknote" href="sicknote.html?v=9&amp;back=index.html%23sicknote">Open full screen</a>
 </div>
-<details class="think"><summary>Think about the last time you were too unwell to be somewhere you were expected, think about how you disclosed that.</summary><p>
+<div class="think"><p>Think about the last time you were too unwell to be somewhere you were expected, think about how you disclosed that.</p></div>
 </section>
 <section class="step" id="step-levelfield" data-title="LevelField" data-part="5" hidden>
 <h1 tabindex="-1">LevelField</h1>
@@ -197,7 +194,7 @@ html.rm .step.enter { animation: none; }
   <iframe class="frame phone" data-src="levelfield.html?v=9" title="LevelField advert"></iframe>
   <a class="btn ghost" id="fullscreen-levelfield" href="levelfield.html?v=9&amp;back=index.html%23levelfield">Open full screen</a>
 </div>
-<details class="think"><summary> Think about the last time you had to sit out of something you enjoy because of your health </summary><p>
+<div class="think"><p>Think about the last time you had to sit out of something you enjoy because of your health</p></div>
 </section>
 <section class="step" id="step-thanks" data-title="Thank you" data-part="" hidden>
 <h1 tabindex="-1">Thank you</h1>
