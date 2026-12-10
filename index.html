@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"></noscript>
-<link rel="prefetch" href="sab.html?v=9">
-<link rel="prefetch" href="email.html?v=9">
+<link rel="prefetch" href="sab.html?v=10">
+<link rel="prefetch" href="email.html?v=10">
 <style>
 :root { --bg: #f5f6f8; --card: #ffffff; --ink: #1f2933; --muted: #4a5663; --line: #d9dee5; --accent: #2a6f97; --accent-ink: #ffffff; --soft: #e8f0f6;
   color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -61,6 +61,7 @@ p { margin: 0; }
 .logo-ph[hidden] { display: none; }
 
 .step[hidden] { display: none; }
+.btn.big { align-self: center; min-height: 60px; padding: 0 36px; font-size: 1.2rem; margin-top: 8px; }
 .frame[hidden] { display: none; }
 .step { display: flex; flex-direction: column; gap: 18px; }
 .step.enter { animation: fadein 0.22s ease; }
@@ -81,7 +82,7 @@ html.rm .step.enter { animation: none; }
   <div class="tools">
     <button type="button" class="tool" id="t-big" aria-pressed="false">Larger text</button>
     <button type="button" class="tool" id="t-motion" aria-pressed="false">Reduce motion</button>
-    <details class="menu" id="menu"><summary class="tool" style="display: inline-flex; align-items: center">Contents</summary><nav class="menu-list" aria-label="Contents"><a href="#welcome" data-step="welcome">Welcome</a><a href="#world" data-step="world">Into the world</a><a href="#badge" data-step="badge">The Smart Access Badge</a><a href="#eric" data-step="eric">Eric</a><a href="#sicknote" data-step="sicknote">The automated sick note</a><a href="#levelfield" data-step="levelfield">LevelField</a><a href="#thanks" data-step="thanks">Thank you</a></nav></details>
+    <details class="menu" id="menu"><summary class="tool" style="display: inline-flex; align-items: center">Contents</summary><nav class="menu-list" aria-label="Contents"><a href="#welcome" data-step="welcome">Welcome</a><a href="#about" data-step="about">Before you step into the world</a><a href="#news" data-step="news">News report</a><a href="#badge" data-step="badge">The Smart Access Badge</a><a href="#eric" data-step="eric">ERIC: Robin</a><a href="#sam" data-step="sam">ERIC: Sam</a><a href="#sicknote" data-step="sicknote">The automated sick note</a><a href="#levelfield" data-step="levelfield">LevelField</a><a href="#thanks" data-step="thanks">Thank you</a></nav></details>
   </div>
 </div></header>
 <div class="progress" id="progress" hidden><span id="progress-label"></span><div class="bar"><div id="progress-fill" style="width: 0%"></div></div></div>
@@ -98,37 +99,53 @@ html.rm .step.enter { animation: none; }
 <h1 tabindex="-1">Welcome</h1>
 <div class="card">
   <p>Thank you for taking part. Over the next few pages you’ll explore a fictional future where energy tracking is part of everyday life.</p>
-  <p>Everything you’ll see is made up. Nothing here is a real product, service or policy.</p>
+  <p>Everything you’ll see is made up. Nothing here is a real product, service or policy. They’re provocations to question and pull apart, and there’s more about that on the next page.</p>
+</div>
+<div class="card">
+  <h2>What we’re asking of you</h2>
+  <p>Just look through the pages and notice how they make you feel. You don’t need to take notes, write anything down or prepare answers.</p>
+  <p>There’s no need to understand or remember every detail. We’ll look at everything together in the session.</p>
+  <p>If you only manage some of it, that’s absolutely fine.</p>
 </div>
 <div class="card">
   <h2>How this works</h2>
-  <p>There are five short parts. Most take about five minutes.</p>
+  <p>There are six short parts. Most take about five minutes.</p>
   <p>Go at your own pace. You can stop at any time using <b>Take a break</b>, and this website will remember where you got to.</p>
   <p>You can skip anything you’d rather not look at. There are no right or wrong reactions.</p>
   <p>Use <b>Larger text</b> or <b>Reduce motion</b> at the top of any page if that’s more comfortable.</p>
 </div>
 <div class="card" id="resume" hidden>
   <p>Welcome back. Would you like to carry on where you left off?</p>
-  <a class="btn" id="resume-link" href="#world">Carry on</a>
+  <a class="btn" id="resume-link" href="#about">Carry on</a>
 </div>
-<a class="btn" href="#world" style="align-self: flex-start">Start</a>
+<a class="btn" href="#about" style="align-self: flex-start">Start</a>
 <div class="card">
   <h2>Questions?</h2>
   <p>Contact Chris Jackson at christopher8.jackson@northumbria.ac.uk </p>
 </div>
 </section>
-<section class="step" id="step-world" data-title="Into the world" data-part="1" hidden>
-<h1 tabindex="-1">Into the world</h1>
+<section class="step" id="step-about" data-title="Before you step into the world" data-part="" hidden>
+<h1 tabindex="-1">Before you step into the world</h1>
 <div class="card">
-  <p>It’s the early 2030s. Millions of people wear an energy tracking band, such as Vera, every day.</p>
-  <p>For people with conditions like ME/CFS and long COVID, these bands are now part of how support works: how absences are recorded, how access is granted, and how messages, work and plans are managed.</p>
+  <h2>What these are</h2>
+  <p>Everything on the next pages is fictional. The products, services, people and policies are all made up.</p>
+  <p>They’re <b>provocations</b>, not proposals. They aren’t things I think should exist, and they aren’t my ideas for fixing anything. They’re designed to be questioned, disagreed with and picked apart.</p>
+  <p>I’m not attached to any of them, so please don’t hold back. Whatever you like, dislike or find uncomfortable is exactly what I’m interested in.</p>
+</div>
+<div class="card">
+  <h2>The world</h2>
+  <p>It’s 2032. Millions of people wear an energy tracking band, such as Vera, every day. Through the government’s National Access Programme, data from these bands, alongside medical records and assessments, shapes how disabled people get support: at university, at work, out in public and even online.</p>
   <p>The next pages show a few everyday things from this world. Take them as if you came across them in your own life.</p>
 </div>
+<a class="btn big" href="#news">Enter the Fictional World</a>
+</section>
+<section class="step" id="step-news" data-title="News report" data-part="1" hidden>
+<h1 tabindex="-1">News report</h1>
 <div class="card">
   <h2>News report</h2>
   <audio controls preload="metadata" style="width: 100%">
     <source src="news-report.mp3?v=1" type="audio/mpeg">
-    The transcript is below.
+    Your browser can’t play this audio. The transcript is below.
   </audio>
   <p class="meta">Prefer to read? The transcript is below.</p>
   <p><b>Newsreader:</b> The Health Secretary, Claire Hartley, has resigned over the government’s decision to hand the National Access Programme to US tech company Corvane.</p>
@@ -145,33 +162,43 @@ html.rm .step.enter { animation: none; }
   <p class="meta" >About 5 minutes. Turn the pages with the buttons, or swipe on a phone.</p>
 </div>
 <div class="frame-wrap">
-  <iframe class="frame tall" data-src="sab.html?v=9" title="Smart Access Badge booklet"></iframe>
-  <a class="btn ghost" id="fullscreen-badge" href="sab.html?v=9&amp;full=1&amp;back=index.html%23badge">Open the booklet full screen</a>
+  <iframe class="frame tall" data-src="sab.html?v=10" title="Smart Access Badge booklet"></iframe>
+  <a class="btn ghost" id="fullscreen-badge" href="sab.html?v=10&amp;full=1&amp;back=index.html%23badge">Open the booklet full screen</a>
 </div>
 <div class="think"><p>Imagine its a typical week for you, where might you need to use this Smart Access Badge</p></div>
 </section>
-<section class="step" id="step-eric" data-title="Eric" data-part="3" hidden>
-<h1 tabindex="-1">Eric</h1>
+<section class="step" id="step-eric" data-title="ERIC: Robin" data-part="3" hidden>
+<h1 tabindex="-1">ERIC: Robin</h1>
 <div class="card">
   <h2>What you’re looking at</h2>
-  <p>Eric is an AI assistant that comes free with the Vera energy band. It looks after your messages when your energy is low. Here are three moments with Eric.</p>
+  <p>This is Robin. Robin graduated last year and is in her first full-time job. She has ME/CFS and subscribes to ERIC (Energy Reduction Interaction Companion), an AI assistant that works with her Vera energy band. ERIC looks after her messages, meetings and plans when her energy is low.</p>
+  <p>Here’s a look at her ERIC screen on a low-energy day, and at how ERIC is used in Robin’s workplace.</p>
   <p class="meta">About 5 minutes. Tap the buttons inside each screen to try them.</p>
 </div>
 <div class="frame-wrap">
   <div class="seg" role="group" aria-label="Choose a moment">
-    <button type="button" aria-pressed="true" data-src="email.html">1. A work email</button>
-    <button type="button" aria-pressed="false" data-src="held.html">2. A low-energy evening</button>
-    <button type="button" aria-pressed="false" data-src="sam.html">3. A friend’s phone</button>
+    <button type="button" aria-pressed="true" data-src="held.html">1. A low-energy day</button>
+    <button type="button" aria-pressed="false" data-src="email.html">2. At work</button>
   </div>
-  <iframe class="frame phone eric-frame" id="eric-email" data-src="email.html?v=9" title="Eric: a work email"></iframe>
-  <iframe class="frame phone eric-frame" id="eric-held" data-src="held.html?v=9" title="Eric: a low-energy evening" hidden></iframe>
-  <iframe class="frame phone eric-frame" id="eric-sam" data-src="sam.html?v=9" title="Eric: a friend’s phone" hidden></iframe>
-  <a class="btn ghost" id="fullscreen" href="email.html?v=9&amp;back=index.html%23eric">Open full screen</a>
+  <iframe class="frame phone eric-frame" id="eric-held" data-src="held.html?v=10" title="ERIC: a low-energy day"></iframe>
+  <iframe class="frame phone eric-frame" id="eric-email" data-src="email.html?v=10" title="ERIC: at work" hidden></iframe>
+  <a class="btn ghost" id="fullscreen" href="held.html?v=10&amp;back=index.html%23eric">Open full screen</a>
 </div>
-
 <div class="think"><p>Imagine Eric has been part of your life for a year. Who around you would have noticed a difference?</p></div>
 </section>
-<section class="step" id="step-sicknote" data-title="The automated sick note" data-part="4" hidden>
+<section class="step" id="step-sam" data-title="ERIC: Sam" data-part="4" hidden>
+<h1 tabindex="-1">ERIC: Sam</h1>
+<div class="card">
+  <h2>What you’re looking at</h2>
+  <p>This is Sam, Robin’s friend. Sam knows Robin has ME/CFS and tries to be supportive. Sam has been looking forward to lunch with Robin, but then this message arrives from Robin’s phone. It was sent by ERIC.</p>
+  <p class="meta">About 3 minutes. Tap the buttons inside the screen to try them.</p>
+</div>
+<div class="frame-wrap">
+  <iframe class="frame phone" data-src="sam.html?v=10" title="Sam’s phone"></iframe>
+  <a class="btn ghost" id="fullscreen-sam" href="sam.html?v=10&amp;back=index.html%23sam">Open full screen</a>
+</div>
+</section>
+<section class="step" id="step-sicknote" data-title="The automated sick note" data-part="5" hidden>
 <h1 tabindex="-1">The automated sick note</h1>
 <div class="note">
   <h2>Before you start</h2>
@@ -179,16 +206,17 @@ html.rm .step.enter { animation: none; }
 </div>
 <div class="card">
   <h2>What you’re looking at</h2>
-  <p>Jordan is a university student. When Jordan is too unwell to attend, the university issues a certificate automatically from Jordan’s energy band. Eric, Jordan’s assistant, can step in too.</p>
-  <p class="meta">About 5 minutes. Use the buttons at the top to switch between the certificate and Eric’s message.</p>
+  <p>This is Jordan, a second-year Psychology student. Jordan has long COVID and also uses ERIC. Last month he had a run of bad days, and on the second one he’d forgotten to charge his Vera band, so it didn’t record anything that day.</p>
+  <p>Jordan’s university issues absence certificates automatically from students’ Vera data. First, here’s the message ERIC sent him the next morning, then the certificate itself.</p>
+  <p class="meta">About 5 minutes. Use the buttons at the top to switch between ERIC’s message and the certificate.</p>
 </div>
 <div class="frame-wrap">
-  <iframe class="frame tall" data-src="sicknote.html?v=9" title="Automated sick note"></iframe>
-  <a class="btn ghost" id="fullscreen-sicknote" href="sicknote.html?v=9&amp;back=index.html%23sicknote">Open full screen</a>
+  <iframe class="frame tall" data-src="sicknote.html?v=10" title="Automated sick note"></iframe>
+  <a class="btn ghost" id="fullscreen-sicknote" href="sicknote.html?v=10&amp;back=index.html%23sicknote">Open full screen</a>
 </div>
 <div class="think"><p>Think about the last time you were too unwell to be somewhere you were expected, think about how you disclosed that.</p></div>
 </section>
-<section class="step" id="step-levelfield" data-title="LevelField" data-part="5" hidden>
+<section class="step" id="step-levelfield" data-title="LevelField" data-part="6" hidden>
 <h1 tabindex="-1">LevelField</h1>
 <div class="card">
   <h2>What you’re looking at</h2>
@@ -196,8 +224,8 @@ html.rm .step.enter { animation: none; }
   <p class="meta">About 3 minutes. Swipe the post sideways to see all six images.</p>
 </div>
 <div class="frame-wrap">
-  <iframe class="frame phone" data-src="levelfield.html?v=9" title="LevelField advert"></iframe>
-  <a class="btn ghost" id="fullscreen-levelfield" href="levelfield.html?v=9&amp;back=index.html%23levelfield">Open full screen</a>
+  <iframe class="frame phone" data-src="levelfield.html?v=10" title="LevelField advert"></iframe>
+  <a class="btn ghost" id="fullscreen-levelfield" href="levelfield.html?v=10&amp;back=index.html%23levelfield">Open full screen</a>
 </div>
 <div class="think"><p>Think about the last time you had to sit out of something you enjoy because of your health</p></div>
 </section>
@@ -223,8 +251,9 @@ html.rm .step.enter { animation: none; }
 <div class="toast" id="toast" role="status" hidden>Your place is saved. Come back to this website whenever you’re ready and you can carry on from here.</div>
 <script>
 (function () {
-  var ORDER = ['welcome', 'world', 'badge', 'eric', 'sicknote', 'levelfield', 'thanks'];
-  var TOTAL = 5;
+  var ORDER = ['welcome', 'about', 'news', 'badge', 'eric', 'sam', 'sicknote', 'levelfield', 'thanks'];
+  var ALIAS = { world: 'about' };
+  var TOTAL = 6;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -238,6 +267,7 @@ html.rm .step.enter { animation: none; }
 
   var shown = null;
   function show(id, focus) {
+    if (ALIAS[id]) id = ALIAS[id];
     if (ORDER.indexOf(id) === -1) id = 'welcome';
     var i = ORDER.indexOf(id);
     ORDER.forEach(function (s) {
@@ -260,13 +290,13 @@ html.rm .step.enter { animation: none; }
     nav.hidden = id === 'welcome';
     var prev = document.getElementById('prev'), next = document.getElementById('next');
     prev.href = '#' + ORDER[Math.max(0, i - 1)];
-    next.hidden = i === ORDER.length - 1;
+    next.hidden = i === ORDER.length - 1 || id === 'about';
     if (i < ORDER.length - 1) next.href = '#' + ORDER[i + 1];
     document.querySelectorAll('.menu-list a').forEach(function (a) {
       if (a.getAttribute('data-step') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.getElementById('menu').open = false;
-    document.title = sec.getAttribute('data-title') + ' · [STUDY NAME]';
+    document.title = sec.getAttribute('data-title') + ' · Energy-Limiting Condition Study';
     if (id !== 'welcome') set('lastStepId', id);
     if (shown !== null) {
       window.scrollTo(0, 0);
@@ -279,7 +309,7 @@ html.rm .step.enter { animation: none; }
   function resumeCard() {
     var last = get('lastStepId'), card = document.getElementById('resume');
     if (!card) return;
-    if (last && last !== 'world' && ORDER.indexOf(last) > 0) {
+    if (last && last !== 'about' && ORDER.indexOf(last) > 0) {
       card.hidden = false;
       document.getElementById('resume-link').href = '#' + last;
     } else { card.hidden = true; }
@@ -313,7 +343,7 @@ html.rm .step.enter { animation: none; }
       var page = b.getAttribute('data-src');
       document.querySelectorAll('#step-eric .seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       document.querySelectorAll('#step-eric .eric-frame').forEach(function (f) { f.hidden = f.id !== 'eric-' + page.replace('.html', ''); });
-      fs.href = page + '?v=9&back=index.html%23eric';
+      fs.href = page + '?v=10&back=index.html%23eric';
     });
   });
 

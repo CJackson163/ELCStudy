@@ -42,11 +42,11 @@ if (window.self === window.top) {
 </head>
 <body>
 <div class="tabs" role="group" aria-label="Choose what to view">
-  <button type="button" id="t-note" aria-pressed="true">The certificate</button>
-  <button type="button" id="t-eric" aria-pressed="false">Eric’s message</button>
+  <button type="button" id="t-eric" aria-pressed="true">ERIC’s message</button>
+  <button type="button" id="t-note" aria-pressed="false">The certificate</button>
 </div>
 <main>
-  <section class="view" id="v-note"><div class="paper" style="max-width: 794px; margin: 0 auto"><div style="width: 100%; max-width: 794px; margin: 0 auto; box-sizing: border-box; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #1f2933; padding: clamp(20px, 6vw, 56px); display: flex; flex-direction: column; gap: 16px">
+  <section class="view" id="v-note" hidden><div class="paper" style="max-width: 794px; margin: 0 auto"><div style="width: 100%; max-width: 794px; margin: 0 auto; box-sizing: border-box; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #1f2933; padding: clamp(20px, 6vw, 56px); display: flex; flex-direction: column; gap: 16px">
 
   <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a5f; padding-bottom: 14px">
     <div style="display: flex; align-items: center; gap: 12px">
@@ -136,7 +136,7 @@ if (window.self === window.top) {
     <span>This certificate was issued under the University’s Frictionless Adjustments Policy (2031). It replaces self-certification and GP fit notes; your own account is not required. To dispute this certificate, submit an appeal with supporting tracker data within 5 working days.</span>
   </div>
 </div></div></section>
-  <section class="view" id="v-eric" hidden><div style="width: 100%; max-width: 430px; margin: 0 auto; min-height: 760px; box-sizing: border-box; background: #e8ebe8; font-family: Nunito, system-ui, sans-serif; color: #26302b; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+  <section class="view" id="v-eric"><div style="width: 100%; max-width: 430px; margin: 0 auto; min-height: 760px; box-sizing: border-box; background: #e8ebe8; font-family: Nunito, system-ui, sans-serif; color: #26302b; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 14px">
 
   <div style="display: flex; align-items: center; gap: 12px">
     <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="ericGlowD" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#d9d4f0"></stop><stop offset="60%" stop-color="#a9a0d0"></stop><stop offset="100%" stop-color="#a9c4b5" stop-opacity="0.35"></stop></radialGradient></defs><circle cx="23" cy="23" r="21" fill="url(#ericGlowD)"></circle></svg>
@@ -147,7 +147,7 @@ if (window.self === window.top) {
   </div>
 
   <div style="background: #f6f7f5; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-    <p style="margin: 0; font-size: 16px; line-height: 1.5">Your certificate marked 15 May as an “Unexplained Absence”, because your band wasn’t on that day. That didn’t seem fair, so I disputed it with the University overnight.</p>
+    <p style="margin: 0; font-size: 16px; line-height: 1.5">Your certificate marked 15 May as an “Unexplained Absence”, because your band ran out of charge that day. That didn’t seem fair, so I disputed it with the University overnight.</p>
 
     <div style="background: #e9f2ec; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
       <span style="font-size: 15px; font-weight: 800; color: #24543b">Good news: 15 May is now verified</span>
